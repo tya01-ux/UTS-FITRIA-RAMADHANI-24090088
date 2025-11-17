@@ -1,0 +1,522 @@
+/* ======================================================================
+   RESET
+====================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: flex-start;  
+  align-items: flex-start;       
+  background: linear-gradient(135deg, #E8F3FF, #D7EBFF, #CFE7FF);
+  padding: 20px;
+}
+
+/* ======================================================================
+   LOGIN PAGE (TIDAK DIUBAH — hanya ditambahkan centering)
+====================================================================== */
+
+/* FLOAT CARD CONTAINER */
+.container {
+  display: flex;
+  width: 900px;
+  height: 480px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.30);
+  backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(255,255,255,0.5);
+  box-shadow:
+    0 0 25px rgba(180, 215, 255, 0.8),
+    0 0 45px rgba(127, 185, 255, 0.55);
+  animation: float 4s ease-in-out infinite;
+  margin: auto;
+}
+
+
+/* FLOAT ANIMATION */
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* LEFT IMAGE SECTION */
+.image-section {
+  flex: 1;
+  background: linear-gradient(135deg, #D2E9FF, #B8D8FF);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 28px;
+}
+
+.image-section img {
+  width: 85%;
+  max-width: 360px;
+  object-fit: cover;
+  filter: drop-shadow(0px 8px 18px rgba(110, 170, 255, 0.7));
+}
+
+/* RIGHT FORM SECTION */
+.form-section {
+  flex: 1;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #1C2431;
+}
+
+/* TEXT */
+h1 {
+  font-size: 30px;
+  color: #1C2431;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-shadow: 0px 0px 8px rgba(165, 216, 255, 0.7);
+}
+
+p {
+  font-size: 14px;
+  color: #4E657C;
+  margin-bottom: 24px;
+}
+
+/* FORM */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+form input {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #B9D8FF;
+  font-size: 14px;
+  background: rgba(255,255,255,0.85);
+  transition: 0.25s;
+}
+
+form input:focus {
+  border-color: #5EA8FF;
+  box-shadow: 0 0 8px rgba(140, 195, 255, 0.8);
+  outline: none;
+}
+
+/* MAIN BUTTON */
+.btn {
+  background: #5EA8FF;
+  border: none;
+  color: #FFFFFF;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: .25s ease;
+}
+
+.btn:hover {
+  background: #3A7BCC;
+  box-shadow: 0 0 10px rgba(100,170,255,0.7);
+  transform: scale(1.02);
+}
+
+/* OUTLINE BUTTON */
+.btn-outline {
+  background: transparent;
+  border: 2px solid #5EA8FF;
+  color: #3A7BCC;
+}
+
+.btn-outline:hover {
+  background: #5EA8FF;
+  color: #fff;
+}
+
+/* LINKS */
+.links {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.links a {
+  color: #3A7BCC;
+  font-weight: 600;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+/* DIVIDER */
+.divider {
+  text-align: center;
+  font-size: 13px;
+  margin: 10px 0;
+  color: #486079;
+}
+
+/* RESPONSIVE LOGIN */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    height: auto;
+    width: 92%;
+    padding: 20px;
+  }
+
+  .image-section img {
+    max-width: 240px;
+  }
+
+  .form-section {
+    padding: 28px;
+  }
+}
+
+/* ======================================================================
+   DASHBOARD PAGE
+====================================================================== */
+
+/* GLOBAL APP BACKGROUND */
+.app-bg {
+  background: linear-gradient(135deg, #E8F3FF, #D7EBFF, #CFE7FF);
+  min-height: 100vh;
+  display: flex;
+  font-family: "Inter", sans-serif;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 80px;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(20px);
+  border-right: 2px solid rgba(255, 255, 255, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px 0;
+  gap: 25px;
+  box-shadow: 0 0 25px rgba(160, 200, 255, 0.4);
+  animation: floatSidebar 4s ease-in-out infinite;
+  border-radius: 0 20px 20px 0;
+  height: 100vh;
+}
+
+@keyframes floatSidebar {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.side-item {
+  font-size: 22px;
+  color: #3A7BCC;
+  padding: 12px;
+  border-radius: 12px;
+  transition: .25s;
+}
+
+.side-item:hover {
+  background: rgba(255,255,255,0.8);
+  transform: scale(1.15);
+  color: #1C5CCF;
+  box-shadow: 0 0 12px rgba(140,180,255,0.7);
+}
+
+.side-item.active {
+  background: #5EA8FF;
+  color: white;
+  box-shadow: 0 0 15px rgba(120,170,255,1);
+}
+
+/* LOGOUT BUTTON */
+.logout-btn {
+  margin-top: auto;
+  background: #ff4e4e;
+  color: white;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.logout-btn:hover {
+  background: #e63939;
+  transform: scale(1.1);
+  box-shadow: 0 0 12px rgba(255, 100, 100, 0.7);
+}
+
+/* MAIN CONTENT */
+.main-content {
+  padding: 40px;
+  flex: 1;
+  animation: fadeIn .8s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-title {
+  font-size: 32px;
+  color: #1C2431;
+  margin-bottom: 25px;
+  text-shadow: 0 0 10px rgba(165,216,255,0.7);
+}
+
+/* DASHBOARD CARDS */
+.card-row {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.card {
+  flex: 1;
+  background: rgba(255,255,255,0.35);
+  padding: 25px;
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.5);
+  text-align: center;
+  box-shadow:
+    0 0 20px rgba(160,200,255,0.5),
+    0 0 35px rgba(127,185,255,0.35);
+  animation: floatCard 4s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.card-icon {
+  font-size: 38px;
+  color: #3A7BCC;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 14px;
+  color: #4E657C;
+}
+
+.card h2 {
+  font-size: 28px;
+  color: #1C2431;
+  margin-top: 8px;
+}
+
+/* PRIMARY BUTTON */
+.btn-primary {
+  background: #5EA8FF;
+  color: white;
+  padding: 14px 22px;
+  font-size: 15px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: .25s;
+}
+
+.btn-primary:hover {
+  background: #3A7BCC;
+  box-shadow: 0 0 10px rgba(100,170,255,0.7);
+  transform: scale(1.05);
+}
+
+/* PRODUCT TABLE */
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255,255,255,0.4);
+  backdrop-filter: blur(15px);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(150,200,255,0.45);
+  animation: fadeInTable .7s ease-out;
+}
+
+@keyframes fadeInTable {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.product-table th {
+  background: #5EA8FF;
+  padding: 16px;
+  color: white;
+  text-align: left;
+  font-size: 15px;
+}
+
+.product-table td {
+  padding: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.5);
+  color: #1C2431;
+}
+
+.product-table tr:hover {
+  background: rgba(255,255,255,0.7);
+  transition: .2s;
+}
+
+/* TABLE ACTION BUTTONS */
+.product-table button {
+  border: none;
+  background: #5EA8FF;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.product-table button:hover {
+  background: #3A7BCC;
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(100,170,255,0.7);
+}
+
+/* RESPONSIVE DASHBOARD */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 60px;
+  }
+
+  .card-row {
+    flex-direction: column;
+  }
+
+  .product-table th,
+  .product-table td {
+    font-size: 13px;
+  }
+}
+
+/* BUTTON TAMBAH PRODUCT */
+.add-btn {
+  background: #5570d2;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  transition: 0.2s;
+  box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.add-btn:hover {
+  background: #727fb2;
+  transform: translateY(-2px);
+}
+
+/* POPUP ADD PRODUCT */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.2s ease;
+}
+
+/* CARD DI DALAM POPUP */
+.popup-card {
+  width: 340px;
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.20);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: slideUp 0.25s ease;
+}
+
+/* JUDUL FORM */
+.popup-card h2 {
+  text-align: center;
+  margin-bottom: 5px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #9ba8d7;
+}
+
+/* INPUT */
+.popup-card input {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1.5px solid #d3d3d3;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.popup-card input:focus {
+  border-color: #5870ca;
+  box-shadow: 0 0 8px rgba(45, 89, 255, 0.3);
+}
+
+/* SAVE BUTTON */
+.save-btn {
+  background: #8194d8;
+  color: white;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.save-btn:hover {
+  background: #5e74e0;
+}
+
+/* CANCEL */
+.cancel-btn {
+  background: #d6d6d6;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.cancel-btn:hover {
+  background: #bcbcbc;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from { opacity: 0; } 
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

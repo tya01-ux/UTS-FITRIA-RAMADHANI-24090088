@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="app-bg">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="dashboard.html" class="side-item"><i class="fa-solid fa-house"></i></a>
+    <a href="product.html" class="side-item active"><i class="fa-solid fa-table-cells"></i></a>
+    <a class="side-item"><i class="fa-solid fa-dollar-sign"></i></a>
+    <a class="side-item"><i class="fa-solid fa-chart-column"></i></a>
+    <a class="side-item"><i class="fa-solid fa-gear"></i></a>
+
+    <button id="logoutBtn" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i></button>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="main-content page-top">
+
+    <h1 class="page-title">Product List</h1>  
+
+    <!-- BUTTON TAMBAH PRODUCT -->
+    <button class="add-btn" id="openAddForm">+ Tambah Product</button>
+
+    <!-- TABLE -->
+    <table id="productsTable" class="product-table">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Product Name</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+  </main>
+
+  <!-- FORM TAMBAH PRODUCT -->
+  <div id="addForm" class="popup">
+    <div class="popup-card">
+
+      <h2>Tambah Product</h2>
+
+      <input type="text" id="newName" placeholder="Nama Product">
+      <input type="number" id="newPrice" placeholder="Harga">
+      <input type="number" id="newStock" placeholder="Stok">
+
+      <button id="saveProduct" class="save-btn">Simpan</button>
+      <button id="closeForm" class="cancel-btn">Batal</button>
+
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
